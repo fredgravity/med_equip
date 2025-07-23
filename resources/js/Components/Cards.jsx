@@ -1,10 +1,25 @@
-import { Link } from '@inertiajs/react'
-import React from 'react'
+import { Link, useForm } from '@inertiajs/react'
+import React, { useState } from 'react'
 import Paginate from './Paginate'
 
-export default function Cards({posts}) {
 
+
+export default function Cards({posts}) {
+   
     console.log(posts)
+
+    const [searhTerm, setSearchTerm] = useState('')
+
+    const {get, data, setData, processing, errors} = useForm({
+        device_id: searhTerm
+    })
+
+    console.log(searhTerm)
+
+    function submit (e) {
+        e.preventDefault()
+        get(`/posts/search/${searhTerm}`)
+    }
 
   return (
     <div>
@@ -12,8 +27,23 @@ export default function Cards({posts}) {
             <div className="container px-5 py-2 mx-auto">
                 <div className="flex flex-col text-center w-full mb-6">
                     <h1 className="sm:text-3xl text-2xl font-medium title-font mb-4 text-gray-900">Equipments</h1>
-                    <p className="lg:w-2/3 mx-auto leading-relaxed text-base">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dolor iure sit voluptatem</p>
-                    <div className='my-3'>#add search here#</div>
+                    <p className="lg:w-2/3 mx-auto leading-relaxed text-base">Welcome to Afya Foundation Medical Equipment platform. Identify your medical equiptment now!</p>
+                    <div className='my-3'>
+
+                    <form onSubmit={submit} class="max-w-md mx-auto">   
+                        <label for="default-search" class="mb-2 text-sm font-medium text-gray-300 sr-only dark:text-white">Search</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                </svg>
+                            </div>
+                            <input type="search" value={searhTerm} onChange={(e)=>setSearchTerm(e.target.value)} id="default-search" class="block w-full p-4 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500  dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search Device id..." required />
+                            <button type="submit" class="text-white absolute end-2.5 hover:cursor-pointer bottom-2.5 bg-[#E77204] hover:bg-[#E77204] focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-[#E77204] dark:hover:bg-[#E77204] dark:focus:ring-blue-800">Search</button>
+                        </div>
+                    </form>                      
+                        
+                    </div>
                 </div>
                 <div className="flex flex-wrap -m-2">
 
@@ -26,11 +56,13 @@ export default function Cards({posts}) {
                                 <p className="text-gray-500">{post.device_id}</p>
                                 <p className="text-slate-300 mt-2 text-xs">{new Date(post.created_at).toLocaleString()}</p>
                             </div>
-                            <Link href="/" className="text-slate-400 hover:text-blue-400 hover:border-b text-xs">More</Link>
+                            <Link href={`/posts/${post.id}`} className="text-slate-400 hover:text-[#E77204] hover:border-b text-xs">More...</Link>
                             </div>
                         </div>
 
                     ))}
+
+                    
 
                 </div>
             </div>

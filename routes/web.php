@@ -11,4 +11,5 @@ use App\Http\Controllers\PostController;
 // Route::inertia('/', 'Home');
 Route::get('/', [PostController::class, 'index']);
 Route::get('/posts/scanned/{id}', [PostController::class, 'scanned']);
+Route::get('/posts/search/{id}', [PostController::class, 'search']);
 Route::resource('/posts', PostController::class)->except('index');
