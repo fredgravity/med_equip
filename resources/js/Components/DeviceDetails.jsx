@@ -39,7 +39,7 @@ export default function DeviceDetails({details}) {
   return (
     <div>
         <section className="text-gray-600 body-font">
-  <div className="container px-5 py-24 mx-auto">
+          <div className="container px-5 py-24 mx-auto">
     <div className="flex items-center lg:w-4/5 mx-auto border-b pb-10 mb-10 border-gray-200 sm:flex-row flex-col">
       <div className="sm:w-32 sm:h-32 h-20 w-20 sm:mr-10 inline-flex items-center justify-center rounded-full bg-indigo-100 text-[#E77204] flex-shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="sm:w-16 sm:h-16 w-10 h-10">
@@ -62,6 +62,7 @@ export default function DeviceDetails({details}) {
                 ))} </span></div>
                 <div className='font-semibold text-[#E77204]'>Version or Model: <span className='text-slate-700'>{details.gudid.device.versionModelNumber} </span></div>
                 <div className='font-semibold text-[#E77204]'>Catalog Number: <span className='text-slate-700'>{details.gudid.device.catalogNumber} </span></div>
+                <div className='font-semibold text-[#E77204]'>Expiration Date: <span className='text-slate-700'>{details.udi?.expirationDate} </span></div>
                 
             </div>
         </div>
@@ -131,8 +132,8 @@ export default function DeviceDetails({details}) {
     <button onClick={submit} className="flex mx-auto mt-2 text-white bg-blue-500 border-0 py-2 px-8 focus:outline-none hover:cursor-pointer hover:bg-[#E77204] rounded text-lg">
         Save
     </button>
-  </div>
-</section>
+          </div>
+        </section>
     </div>
   )
 }

@@ -42,7 +42,7 @@ export default function DeviceDetailsEdit({details}) {
                 ))} </span></div>
                 <div className='font-semibold text-[#E77204]'>Version or Model: <span className='text-slate-700'>{details.details.gudid.device.versionModelNumber} </span></div>
                 <div className='font-semibold text-[#E77204]'>Catalog Number: <span className='text-slate-700'>{details.details.gudid.device.catalogNumber} </span></div>
-                
+                <div className='font-semibold text-[#E77204]'>Expiration Date: <span className='text-slate-700'>{details.details.udi?.expirationDate} </span></div>
             </div>
         </div>
         {/* <a className="mt-3 text-[#E77204] inline-flex items-center">Learn More

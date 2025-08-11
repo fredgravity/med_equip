@@ -5,14 +5,11 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
     // server: {
-    //     host: '0.0.0.0', // Accept connections from your LAN
-    //     port: 5173,
-    //     strictPort: true,
-    //     cors: {
-    //     origin: ['http://192.168.0.158:8000'], // Laravel dev server origin
-    //     credentials: true,
+    //         host: '192.168.1.100', // Add this line
+    //         hmr: {
+    //             host: '192.168.1.100', // Add this line for hot module reloading
+    //         },
     //     },
-    // },
     plugins: [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.jsx'],
