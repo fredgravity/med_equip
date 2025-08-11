@@ -14,11 +14,13 @@ export default function Cards({posts}) {
         device_id: searhTerm
     })
 
-    console.log(searhTerm)
 
     function submit (e) {
         e.preventDefault()
-        get(`/posts/search/${searhTerm}`)
+        if(!/^\s*$/.test(searhTerm.trim())){
+            get(`/posts/search/${searhTerm.trim()}`)
+        }
+        
     }
 
   return (
@@ -35,7 +37,7 @@ export default function Cards({posts}) {
                         <div class="relative">
                             <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                                 <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                    <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                                 </svg>
                             </div>
                             <input type="search" value={searhTerm} onChange={(e)=>setSearchTerm(e.target.value)} id="default-search" class="block w-full p-4 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500  dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search Device id..." required />
@@ -48,12 +50,12 @@ export default function Cards({posts}) {
                 <div className="flex flex-wrap -m-2">
 
                     {posts.data.map(post => (
-                        <div key={post.id} className="p-2 lg:w-1/3 md:w-1/2 w-full ">
+                        <div key={post.id} className="p-2 lg:w-1/4 md:w-1/2 w-full ">
                             <div className="h-full flex items-center border-gray-200 border shadow-md hover:shadow-2xs p-4 rounded-lg">
                             {/* <img alt="team" className="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4" src="https://dummyimage.com/80x80"> */}
-                            <div className="flex-grow">
-                                <h2 className="text-gray-900 title-font font-medium">{post.name}</h2>
-                                <p className="text-gray-500">{post.device_id}</p>
+                            <div className="flex-grow w-[80%]">
+                                <h2 className="text-gray-900 title-font truncate w-2/3 font-medium">{post.name}</h2>
+                                <p className="text-gray-500 truncate w-2/3">{post.device_id}</p>
                                 <p className="text-slate-300 mt-2 text-xs">{new Date(post.created_at).toLocaleString()}</p>
                             </div>
                             <Link href={`/posts/${post.id}`} className="text-slate-400 hover:text-[#E77204] hover:border-b text-xs">More...</Link>
