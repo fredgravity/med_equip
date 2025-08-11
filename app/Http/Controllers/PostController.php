@@ -26,6 +26,15 @@ class PostController extends Controller
         return inertia('Scanned', ['device_id' => $id]);
     }
 
+    public function search(Request $request,  $id)
+    {
+        // dd($id);
+        $search = Post::where('device_id', 'LIKE', "%{$id}%")->latest()->paginate(10);
+        // dd($search);
+        
+        return inertia('Home', ['posts' => $search]);
+    }
+
     /**
      * Show the form for creating a new resource.
      */
@@ -37,9 +46,27 @@ class PostController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StorePostRequest $request)
+    public function store(Request $request)
     {
-        //
+        $fields = $request->validate([
+            'name' => ['required'],
+            'device_id' => ['required'],
+            'details' => ['required'],
+            'save_code' => ['required', 'numeric:strict'],
+        ]);
+
+        try {
+            if ($fields['save_code'] == '050105') {
+                Post::create($fields);
+            }else{
+                return redirect('/')->with('error', 'The device code is wrong. Not added successfully!');
+            }
+
+        }catch(\Exception $e){
+            return redirect('/')->with('message', 'The device was added successfully!');
+        }
+        
+        return redirect('/')->with('message', 'The device was added successfully!');
     }
 
     /**
@@ -47,7 +74,8 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
-        //
+        // dd($post);
+        return inertia('ScannedShow', ['details'=> $post]);
     }
 
     /**
@@ -55,7 +83,7 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        //
+        // 
     }
 
     /**
